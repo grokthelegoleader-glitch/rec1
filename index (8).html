@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROYAL AIR FORCE — Operational Command &amp; Squadron Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f0efe9;
+      --ink: #111111;
+      --muted: #595956;
+      --line: #e4e3de;
+      --accent: #13294b;
+      --roundel-blue: #005eb8;
+      --roundel-red: #e4002b;
+      --pill-bg: #141413;
+      --pill-ink: #ffffff;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --container: 1320px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Roundel SVG helper */
+    .roundel {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Top Navigation Bar (Cluma-style clean bar with dropdowns & pill CTA) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 246, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 0;
+      background: none;
+      border: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-caret {
+      font-size: 10px;
+      opacity: 0.65;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-item.open .nav-caret { transform: rotate(180deg); }
+
+    .mega-panel {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 24px 48px rgba(17, 17, 17, 0.08);
+      padding: 28px 0 34px;
+      z-index: 55;
+    }
+
+    .mega-panel.open { display: block; }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .mega-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .mega-link {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    }
+
+    .mega-link strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mega-link span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px solid var(--pill-bg);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-cta:hover {
+      background: #272725;
+      transform: translateY(-1px);
+    }
+
+    .pill-cta.light {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .pill-cta.light:hover {
+      background: var(--surface-soft);
+    }
+
+    /* Hero Section (Centered headline + subcopy + horizontal marquee gallery like Cluma) */
+    .hero {
+      padding: 52px 0 40px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      margin: 0 auto;
+      max-width: 780px;
+      font-size: clamp(44px, 6.2vw, 84px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 20px auto 0;
+      max-width: 620px;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .marquee-band {
+      margin-top: 44px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      padding: 4px 16px;
+      animation: rafScroll 38s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes rafScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .showcase-card {
+      width: 264px;
+      height: 332px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .sc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sc-visual {
+      margin: auto 0;
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .sc-visual.dark-ui {
+      background: #141923;
+      color: #f4f6fa;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sc-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Trusted By / Partners Strip */
+    .trusted-section {
+      padding: 72px 0 84px;
+      text-align: center;
+    }
+
+    .section-heading-lg {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: clamp(32px, 4.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .section-lead {
+      margin: 14px auto 22px;
+      max-width: 600px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .logo-marquee {
+      margin-top: 38px;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      background: var(--surface);
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      width: max-content;
+      animation: rafScroll 30s linear infinite;
+    }
+
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Editorial Feature Split Sections ("Every surface. One team.", "Senior + AI", "Flexible") */
+    .feature-band {
+      padding: 76px 0;
+      border-top: 1px solid rgba(17, 17, 17, 0.05);
+    }
+
+    .feature-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .feature-copy h2 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 4.3vw, 54px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .feature-copy p {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 470px;
+    }
+
+    .feature-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .text-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .media-frame {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: #e9e7e0;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      position: relative;
+      border: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    /* 4-Column Pillar Strip ("Built around how command teams actually work") */
+    .pillars-section {
+      padding: 72px 0;
+    }
+
+    .pillars-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .pillars-top h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 520px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 22px;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Numbered Steps ("Build your command structure one module at a time") */
+    .steps-section {
+      padding: 76px 0;
+    }
+
+    .steps-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .steps-header h2 {
+      margin: 0 auto 12px;
+      max-width: 660px;
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .step-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-row h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .step-row p {
+      margin: 0;
+      max-width: 640px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Capability Cards ("Every operational surface your command needs") */
+    .surfaces-section {
+      padding: 76px 0;
+    }
+
+    .surfaces-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .surfaces-head h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 560px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .surface-thumb {
+      height: 184px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .surface-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .surface-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .surface-body h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .surface-body p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    /* Standards / Accreditations */
+    .standards-section {
+      padding: 72px 0;
+    }
+
+    .std-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .std-visual {
+      height: 170px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .std-body {
+      padding: 20px;
+    }
+
+    .std-body h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .std-body p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .std-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    /* Impact Stats Row */
+    .impact-section {
+      padding: 72px 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .stat-num {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .stat-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Testimonials Marquee */
+    .quotes-section {
+      padding: 72px 0;
+    }
+
+    .quote-card {
+      width: 340px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .quote-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .quote-author strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .quote-author span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Mid CTA Banner */
+    .mid-cta {
+      padding: 84px 0;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .mid-cta h2 {
+      margin: 0 auto 12px;
+      max-width: 640px;
+      font-size: clamp(34px, 4.5vw, 56px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    /* Comparison Matrix */
+    .compare-section {
+      padding: 76px 0;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+
+    table.cmp th, table.cmp td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    table.cmp th {
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+
+    table.cmp td.col-raf {
+      background: rgba(19, 41, 75, 0.04);
+      font-weight: 600;
+    }
+
+    /* FAQ Accordion */
+    .faq-section {
+      padding: 76px 0;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-plus {
+      font-size: 20px;
+      font-weight: 400;
+      transition: transform 0.2s ease;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 64px 0 36px;
+      font-size: 13.5px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-col a {
+      display: block;
+      padding: 5px 0;
+      color: var(--muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .nav-menu { display: none; }
+      .feature-split, .grid-4, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      .step-row { grid-template-columns: 80px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Roundel SVG definition -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;">
+    <defs>
+      <g id="rafRoundelMark">
+        <circle cx="16" cy="16" r="15" fill="#005EB8" />
+        <circle cx="16" cy="16" r="10" fill="#FFFFFF" />
+        <circle cx="16" cy="16" r="5" fill="#E4002B" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Top Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top">
+        <svg class="roundel" width="28" height="28" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+        <span>Royal Air Force</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary">
+        <button class="nav-item" data-panel="panelCommands" onclick="toggleMega('panelCommands', this)">
+          Commands <span class="nav-caret">▾</span>
+        </button>
+        <a class="nav-item" href="#operations">Operations</a>
+        <button class="nav-item" data-panel="panelDoctrine" onclick="toggleMega('panelDoctrine', this)">
+          Doctrine <span class="nav-caret">▾</span>
+        </button>
+        <a class="nav-item" href="#readiness">Readiness</a>
+        <button class="nav-item" data-panel="panelBriefings" onclick="toggleMega('panelBriefings', this)">
+          Briefings <span class="nav-caret">▾</span>
+        </button>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#stations" style="font-size:14px;color:var(--muted);">Stations</a>
+        <a href="#faq" style="font-size:14px;color:var(--muted);">FAQ</a>
+        <button class="pill-cta" onclick="openBriefingModal()">Request Briefing</button>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown 1: Commands -->
+    <div class="mega-panel" id="panelCommands">
+      <div class="container mega-grid">
+        <div>
+          <div class="mega-col-title">Air &amp; Space Operations</div>
+          <a class="mega-link" href="#surfaces"><strong>Air Combat Wing</strong><span>Quick reaction alert and air superiority</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Intelligence, Surveillance &amp; Recon</strong><span>Multi-domain sensor fusion and patrol</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Space &amp; Cyber Command</strong><span>Orbital awareness and network defense</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Airlift &amp; Force Projection</div>
+          <a class="mega-link" href="#surfaces"><strong>Strategic Air Mobility</strong><span>Rapid global lift and tactical resupply</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Air-to-Air Refuelling</strong><span>Extended range endurance operations</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Force Protection</strong><span>Airfield security and CBRN response</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Training &amp; Standards</div>
+          <a class="mega-link" href="#surfaces"><strong>Central Flying School</strong><span>Instructor standards and syllabus</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Operational Conversion</strong><span>Type ratings and mission qualification</span></a>
+          <a class="mega-link" href="#surfaces"><strong>Logistics &amp; Engineering</strong><span>Airframe availability and maintenance</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown 2: Doctrine -->
+    <div class="mega-panel" id="panelDoctrine">
+      <div class="container mega-grid">
+        <div>
+          <div class="mega-col-title">Core Principles</div>
+          <a class="mega-link" href="#readiness"><strong>Agility &amp; Precision</strong><span>Responsive tasking with clear command intent</span></a>
+          <a class="mega-link" href="#steps"><strong>Mission Command</strong><span>Decentralized execution under unified order</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Joint Integration</div>
+          <a class="mega-link" href="#partners"><strong>Allied &amp; Joint Forces</strong><span>Interoperable task groups and coalitions</span></a>
+          <a class="mega-link" href="#compare"><strong>Force Structure</strong><span>How modular wings scale for operations</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Heritage &amp; Ethos</div>
+          <a class="mega-link" href="#top"><strong>Per Ardua Ad Astra</strong><span>Through Adversity to the Stars</span></a>
+          <a class="mega-link" href="#standards"><strong>Airworthiness &amp; Safety</strong><span>Flight safety boards and assurance</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown 3: Briefings -->
+    <div class="mega-panel" id="panelBriefings">
+      <div class="container mega-grid">
+        <div>
+          <div class="mega-col-title">Operational Updates</div>
+          <a class="mega-link" href="#impact"><strong>Readiness Reports</strong><span>Quarterly force availability metrics</span></a>
+          <a class="mega-link" href="#testimonials"><strong>Wing Dispatches</strong><span>Field feedback from deployed units</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Reference Guides</div>
+          <a class="mega-link" href="#standards"><strong>Qualification Syllabus</strong><span>Standards and currency requirements</span></a>
+          <a class="mega-link" href="#faq"><strong>Common Questions</strong><span>Deployment, postings, and readiness</span></a>
+        </div>
+        <div>
+          <div class="mega-col-title">Direct Liaison</div>
+          <a class="mega-link" href="#midcta"><strong>Schedule a Liaison Call</strong><span>Coordinate joint exercises and briefings</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Royal Air Force · Operational Command</div>
+        <h1 class="hero-title">Per Ardua Ad Astra. Ready Today.</h1>
+        <p class="hero-sub">
+          Royal Air Force is a unified air and space operational command across combat air, intelligence, air mobility, and force protection—senior-led, precision-focused, with clear readiness cycles every 48 hours.
+        </p>
+      </div>
+
+      <!-- Horizontal Showcase Card Strip (mirrors Cluma's multi-card hero gallery) -->
+      <div class="marquee-band">
+        <div class="marquee-track">
+          <!-- Card 1 -->
+          <div class="showcase-card" style="background:#dbeafe;">
+            <div class="sc-top">
+              <span>QRA · CONINGSBY</span>
+              <svg class="roundel" width="18" height="18" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+            </div>
+            <div class="sc-visual dark-ui">
+              <div style="font-size:10px;opacity:0.7;margin-bottom:4px;">AIR SCRAMBLE STATUS</div>
+              <div style="font-size:18px;font-weight:800;">TYPHOON FGR4</div>
+              <div style="font-size:11px;color:#7dd3fc;margin-top:4px;">Alert State: Readiness 96%</div>
+            </div>
+            <div class="sc-caption">Quick Reaction Alert &amp; Air Policing</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="showcase-card" style="background:#f3e8ff;">
+            <div class="sc-top">
+              <span>ISR · WADDINGTON</span>
+              <span>01</span>
+            </div>
+            <div class="sc-visual">
+              <div style="font-size:10px;color:var(--muted);">SENSOR FUSION</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">Multi-Domain Track</div>
+              <div style="font-size:11px;color:var(--muted);">Live maritime &amp; airborne picture</div>
+            </div>
+            <div class="sc-caption">Intelligence, Surveillance &amp; Reconnaissance</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="showcase-card" style="background:#ffedd5;">
+            <div class="sc-top">
+              <span>MOBILITY · BRIZE NORTON</span>
+              <span>02</span>
+            </div>
+            <div class="sc-visual">
+              <div style="font-size:10px;color:var(--muted);">STRATEGIC LIFT</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">A400M Atlas &amp; Voyager</div>
+              <div style="font-size:11px;color:var(--muted);">Global airbridge &amp; tanking</div>
+            </div>
+            <div class="sc-caption">Rapid Global Air Mobility &amp; Refuelling</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="showcase-card" style="background:#dcfce7;">
+            <div class="sc-top">
+              <span>SPACE &amp; CYBER</span>
+              <span>03</span>
+            </div>
+            <div class="sc-visual dark-ui">
+              <div style="font-size:10px;opacity:0.7;">ORBITAL &amp; NETWORK</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">UK Space Ops</div>
+              <div style="font-size:11px;color:#86efac;">SATCOM &amp; defensive resilience</div>
+            </div>
+            <div class="sc-caption">Space Domain &amp; Cyber Defense</div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="showcase-card" style="background:#e0e7ff;">
+            <div class="sc-top">
+              <span>PROTECTION · HONINGTON</span>
+              <span>04</span>
+            </div>
+            <div class="sc-visual">
+              <div style="font-size:10px;color:var(--muted);">FORCE PROTECTION</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">RAF Regiment</div>
+              <div style="font-size:11px;color:var(--muted);">Airfield defense &amp; tactical ground</div>
+            </div>
+            <div class="sc-caption">Expeditionary Force Protection</div>
+          </div>
+
+          <!-- Duplicate set for seamless loop -->
+          <div class="showcase-card" style="background:#dbeafe;">
+            <div class="sc-top">
+              <span>QRA · CONINGSBY</span>
+              <svg class="roundel" width="18" height="18" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+            </div>
+            <div class="sc-visual dark-ui">
+              <div style="font-size:10px;opacity:0.7;margin-bottom:4px;">AIR SCRAMBLE STATUS</div>
+              <div style="font-size:18px;font-weight:800;">TYPHOON FGR4</div>
+              <div style="font-size:11px;color:#7dd3fc;margin-top:4px;">Alert State: Readiness 96%</div>
+            </div>
+            <div class="sc-caption">Quick Reaction Alert &amp; Air Policing</div>
+          </div>
+
+          <div class="showcase-card" style="background:#f3e8ff;">
+            <div class="sc-top">
+              <span>ISR · WADDINGTON</span>
+              <span>01</span>
+            </div>
+            <div class="sc-visual">
+              <div style="font-size:10px;color:var(--muted);">SENSOR FUSION</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">Multi-Domain Track</div>
+              <div style="font-size:11px;color:var(--muted);">Live maritime &amp; airborne picture</div>
+            </div>
+            <div class="sc-caption">Intelligence, Surveillance &amp; Reconnaissance</div>
+          </div>
+
+          <div class="showcase-card" style="background:#ffedd5;">
+            <div class="sc-top">
+              <span>MOBILITY · BRIZE NORTON</span>
+              <span>02</span>
+            </div>
+            <div class="sc-visual">
+              <div style="font-size:10px;color:var(--muted);">STRATEGIC LIFT</div>
+              <div style="font-size:16px;font-weight:800;margin:4px 0;">A400M Atlas &amp; Voyager</div>
+              <div style="font-size:11px;color:var(--muted);">Global airbridge &amp; tanking</div>
+            </div>
+            <div class="sc-caption">Rapid Global Air Mobility &amp; Refuelling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted / Allied & Joint Partners Strip -->
+    <section class="trusted-section" id="partners">
+      <div class="container">
+        <h2 class="section-heading-lg">Trusted across joint &amp; allied operations</h2>
+        <p class="section-lead">
+          Royal Air Force operates alongside joint task forces, allied air arms, and defense partners worldwide—delivering coordinated airpower, rapid logistics, and resilient command.
+        </p>
+        <button class="pill-cta" onclick="openBriefingModal()">Coordinate a Joint Briefing</button>
+      </div>
+
+      <div class="logo-marquee">
+        <div class="logo-track">
+          <span class="partner-pill"><svg class="roundel" width="16" height="16" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg> No. 1 Group (Air Combat)</span>
+          <span class="partner-pill">No. 2 Group (Air Operational Support)</span>
+          <span class="partner-pill">No. 22 Group (Training)</span>
+          <span class="partner-pill">RAF Lossiemouth</span>
+          <span class="partner-pill">RAF Coningsby</span>
+          <span class="partner-pill">RAF Brize Norton</span>
+          <span class="partner-pill">RAF Waddington</span>
+          <span class="partner-pill">RAF Honington</span>
+          <span class="partner-pill"><svg class="roundel" width="16" height="16" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg> No. 1 Group (Air Combat)</span>
+          <span class="partner-pill">No. 2 Group (Air Operational Support)</span>
+          <span class="partner-pill">No. 22 Group (Training)</span>
+          <span class="partner-pill">RAF Lossiemouth</span>
+          <span class="partner-pill">RAF Coningsby</span>
+          <span class="partner-pill">RAF Brize Norton</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 1: Every operational surface. One command. -->
+    <section class="feature-band" id="operations">
+      <div class="container feature-split">
+        <div class="feature-copy">
+          <h2>Every operational surface. One command.</h2>
+          <p>
+            Combat air, air mobility, intelligence, space, and force protection connected under one command structure—so every wing pulls from unified doctrine and live readiness data.
+          </p>
+          <div class="feature-actions">
+            <a class="pill-cta" href="#surfaces">See the modules</a>
+            <a class="text-link" href="#steps">How command works</a>
+          </div>
+        </div>
+        <div class="media-frame" style="background:#13294b;color:#ffffff;">
+          <div style="width:100%;max-width:420px;background:#1b3661;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:#93c5fd;">UNIFIED COMMAND MATRIX</span>
+              <svg class="roundel" width="22" height="22" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;">
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;"><strong>Combat Air</strong><div style="opacity:0.75;font-size:11.5px;">Typhoon · Lightning</div></div>
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;"><strong>Air Mobility</strong><div style="opacity:0.75;font-size:11.5px;">Atlas · Voyager · C-17</div></div>
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;"><strong>ISR &amp; Patrol</strong><div style="opacity:0.75;font-size:11.5px;">Poseidon · Protector</div></div>
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;"><strong>Space &amp; Cyber</strong><div style="opacity:0.75;font-size:11.5px;">UK Space Ops Wing</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Senior command. Rapid tempo. -->
+    <section class="feature-band">
+      <div class="container feature-split">
+        <div class="media-frame" style="background:#efeae0;">
+          <div style="width:100%;max-width:400px;background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 12px 28px rgba(17,17,17,0.06);">
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">COMMAND TEMPO</div>
+            <div style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-bottom:8px;">~48 hr cycle</div>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);">
+              Senior officers sign off on mission intent while automated telemetry and rapid tasking clear routine bottlenecks.
+            </p>
+          </div>
+        </div>
+        <div class="feature-copy">
+          <h2>Senior command. Rapid tempo.</h2>
+          <p>
+            Experienced commanders own direction and operational sign-off on every tasking, while modern planning systems remove administrative lag so units advance every ~48 hours.
+          </p>
+          <div class="feature-actions">
+            <a class="pill-cta" href="#steps">How it works</a>
+            <a class="text-link" href="#impact">Readiness metrics</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3: Modular. Scalable. Always ready. -->
+    <section class="feature-band" id="readiness">
+      <div class="container feature-split">
+        <div class="feature-copy">
+          <h2>Modular. Scalable. Always ready.</h2>
+          <p>
+            Task detachments and support elements as mission priorities shift. Stand up specialized capabilities fast, sustain high readiness, and reallocate resources cleanly.
+          </p>
+          <div class="feature-actions">
+            <a class="pill-cta" href="#surfaces">See capabilities</a>
+            <a class="text-link" href="#compare">Compare structure</a>
+          </div>
+        </div>
+        <div class="media-frame" style="background:#e6eef8;">
+          <div style="width:100%;max-width:380px;background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 12px 28px rgba(17,17,17,0.06);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:14px;">Task Force Allocation</strong>
+              <span style="font-size:11.5px;font-weight:700;color:#005eb8;background:#e0f0ff;padding:3px 9px;border-radius:999px;">ACTIVE</span>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Detachments scaled for multi-domain exercise &amp; air policing.</div>
+            <div style="font-size:12px;font-weight:600;display:flex;justify-content:space-between;"><span>Force Readiness</span><span>94%</span></div>
+            <div style="height:7px;background:#e5e7eb;border-radius:999px;margin-top:6px;overflow:hidden;">
+              <div style="width:94%;height:100%;background:#13294b;border-radius:999px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Pillars ("Built around how operational teams actually work") -->
+    <section class="pillars-section">
+      <div class="container">
+        <div class="pillars-top">
+          <h2>Built around how operational teams actually work.</h2>
+          <a class="pill-cta" href="#steps">How it works</a>
+        </div>
+
+        <div class="grid-4">
+          <div class="pillar-card">
+            <div class="pillar-icon">✈</div>
+            <h3>Air-minded focus</h3>
+            <p>Built specifically for air, space, and multi-domain operations rather than generic workflows.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">◈</div>
+            <h3>One shared picture</h3>
+            <p>Units share a single common operating picture so handovers stay accurate across shifts.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">☰</div>
+            <h3>Clear task board</h3>
+            <p>Track every tasking, sortie requirement, and clearance milestone in one structured view.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">❖</div>
+            <h3>Joint interoperability</h3>
+            <p>Coordinate seamlessly across stations, wings, and coalition partners under unified standards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbered Steps ("Build your command structure one module at a time") -->
+    <section class="steps-section" id="steps">
+      <div class="container">
+        <div class="steps-header">
+          <h2>Build your operational structure one module at a time.</h2>
+          <p class="section-lead">Every capability module operates like a dedicated command cell. Activate the cells your mission requires.</p>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">Step 01</div>
+          <div>
+            <h3>Task a discipline</h3>
+            <p>Each module covers a core operational discipline—Combat Air, ISR, Air Mobility, Space &amp; Cyber, or Force Protection—with clear authority and responsibility.</p>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">Step 02</div>
+          <div>
+            <h3>Define the mission brief</h3>
+            <p>Submit clear objectives, airspace constraints, and timelines so every supporting unit sees queued, active, and completed actions without unnecessary meetings.</p>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">Step 03</div>
+          <div>
+            <h3>One objective. Full focus.</h3>
+            <p>Each active cell executes its assigned priority cleanly while additional requests queue in order for rapid follow-on tasking.</p>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">Step 04</div>
+          <div>
+            <h3>Progress every 48 hours</h3>
+            <p>Routine updates land rapidly while multi-stage operations advance through defined checkpoints every ~48 hours through execution and post-mission review.</p>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">Step 05</div>
+          <div>
+            <h3>Scale up. Re-task anytime.</h3>
+            <p>Adjust detachment weightings, add specialist support, or stand down completed cells as operational tempo changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Every Operational Surface Cards -->
+    <section class="surfaces-section" id="surfaces">
+      <div class="container">
+        <div class="surfaces-head">
+          <h2>Every operational surface your command needs.</h2>
+          <a class="pill-cta" href="#faq">See all capabilities</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="surface-card">
+            <div class="surface-thumb" style="background:#eef2ff;">
+              <div style="background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px;">Air Superiority &amp; QRA</div>
+            </div>
+            <div class="surface-body">
+              <div class="surface-kicker">Combat Air</div>
+              <h3>Fighter &amp; Strike Wings</h3>
+              <p>Defensive counter-air, quick reaction alert, and precision strike readiness across home and forward bases.</p>
+              <a class="text-link" href="#faq">Explore</a>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-thumb" style="background:#ecfdf5;">
+              <div style="background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px;">Global Airbridge &amp; Tanking</div>
+            </div>
+            <div class="surface-body">
+              <div class="surface-kicker">Mobility</div>
+              <h3>Airlift &amp; Refuelling</h3>
+              <p>Strategic and tactical transport, aeromedical evacuation, and air-to-air refuelling to extend reach.</p>
+              <a class="text-link" href="#faq">Explore</a>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-thumb" style="background:#fef3c7;">
+              <div style="background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px;">Multi-Domain Sense &amp; Decide</div>
+            </div>
+            <div class="surface-body">
+              <div class="surface-kicker">ISR &amp; Space</div>
+              <h3>Intelligence, Space &amp; Cyber</h3>
+              <p>Maritime patrol, airborne surveillance, orbital situational awareness, and defensive cyber operations.</p>
+              <a class="text-link" href="#faq">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standards & Qualifications -->
+    <section class="standards-section" id="standards">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:36px;">
+          <h2 class="section-heading-lg">Trained to exacting standards</h2>
+          <p class="section-lead">Verified airworthiness, flying instruction standards, and multi-domain qualification pathways.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="std-card">
+            <div class="std-visual">
+              <svg class="roundel" width="54" height="54" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+            </div>
+            <div class="std-body">
+              <h3>Central Flying School Standard</h3>
+              <p>Rigorous instructional grading, handling checks, and operational currency assessments across aircrew.</p>
+              <span class="std-badge">CFS · AIR STANDARD</span>
+            </div>
+          </div>
+
+          <div class="std-card">
+            <div class="std-visual">
+              <div style="font-size:20px;font-weight:800;letter-spacing:-0.03em;">MAA · ASSURED</div>
+            </div>
+            <div class="std-body">
+              <h3>Airworthiness &amp; Safety Assurance</h3>
+              <p>Independent safety oversight, engineering sign-off, and continuous risk management before every sortie.</p>
+              <span class="std-badge">SAFETY ASSURED</span>
+            </div>
+          </div>
+
+          <div class="std-card">
+            <div class="std-visual">
+              <div style="font-size:20px;font-weight:800;letter-spacing:-0.03em;">JOINT · READY</div>
+            </div>
+            <div class="std-body">
+              <h3>Allied &amp; Coalition Readiness</h3>
+              <p>Standardized communications, tactical procedures, and joint command integration across allied theaters.</p>
+              <span class="std-badge">INTEROPERABLE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Stats ("Operational readiness is a force multiplier") -->
+    <section class="impact-section" id="impact">
+      <div class="container">
+        <div style="margin-bottom:32px;">
+          <h2 class="section-heading-lg" style="margin:0;text-align:left;">Operational readiness is a force multiplier, not overhead.</h2>
+          <p class="section-lead" style="margin:10px 0 0;text-align:left;">Structured readiness and clear command cycles keep units responsive when conditions shift.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-num">96%</div>
+            <div class="stat-desc">Quick Reaction Alert availability across primary air policing sectors.</div>
+            <a class="text-link" href="#faq">View Brief</a>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">&lt; 48h</div>
+            <div class="stat-desc">Standard operational cycle cadence for multi-stage detachment planning and reviews.</div>
+            <a class="text-link" href="#faq">View Brief</a>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">24/7</div>
+            <div class="stat-desc">Continuous air, space, cyber, and mobility coverage across home and deployed stations.</div>
+            <a class="text-link" href="#faq">View Brief</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dispatches / Testimonials Marquee -->
+    <section class="quotes-section" id="testimonials">
+      <div class="container">
+        <h2 class="section-heading-lg" style="margin:0 0 8px;text-align:left;">Real Units, Real Readiness</h2>
+        <p class="section-lead" style="margin:0 0 28px;text-align:left;">Operational feedback across flying stations, support wings, and joint headquarters.</p>
+      </div>
+
+      <div class="marquee-band" style="margin-top:0;">
+        <div class="marquee-track">
+          <div class="quote-card">
+            <p class="quote-text">“Clear mission intent and tight coordination between aircrew and engineering kept sortie generation ahead of schedule.”</p>
+            <div class="quote-author"><strong>Gp Capt H. Davies</strong><span>Station Commander · Combat Air</span></div>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">“Having unified readiness visibility across lift and refuelling simplified long-range deployment planning.”</p>
+            <div class="quote-author"><strong>Wg Cdr R. Patel</strong><span>Officer Commanding · Air Mobility</span></div>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">“Fusing sensor feeds and space domain tracking gave the operations room a cleaner picture from the start.”</p>
+            <div class="quote-author"><strong>Sqn Ldr E. MacLeod</strong><span>Operations Lead · ISR &amp; Space</span></div>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">“Clear mission intent and tight coordination between aircrew and engineering kept sortie generation ahead of schedule.”</p>
+            <div class="quote-author"><strong>Gp Capt H. Davies</strong><span>Station Commander · Combat Air</span></div>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">“Having unified readiness visibility across lift and refuelling simplified long-range deployment planning.”</p>
+            <div class="quote-author"><strong>Wg Cdr R. Patel</strong><span>Officer Commanding · Air Mobility</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid CTA -->
+    <section class="mid-cta" id="midcta">
+      <div class="container">
+        <h2>Give your command the readiness structure it needs</h2>
+        <p class="section-lead">Every operational discipline, one unified framework. Stand up fast. Scale on demand.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="pill-cta" onclick="openBriefingModal()">Request Briefing</button>
+          <a class="pill-cta light" href="#surfaces">See capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="compare-section" id="compare">
+      <div class="container">
+        <div style="margin-bottom:28px;">
+          <h2 class="section-heading-lg" style="margin:0;text-align:left;">The clearest way to coordinate air &amp; space tasks</h2>
+          <p class="section-lead" style="margin:10px 0 0;text-align:left;">See how a unified command module model compares with siloed or ad-hoc coordination.</p>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>RAF Modular Command</th>
+                <th>Siloed Detachments</th>
+                <th>Ad-Hoc Tasking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Response Speed</td>
+                <td class="col-raf">Rapid · ~48h cycle</td>
+                <td>Moderate · Handover lag</td>
+                <td>Variable · Queue delays</td>
+              </tr>
+              <tr>
+                <td>Cross-Domain Alignment</td>
+                <td class="col-raf">Unified shared picture</td>
+                <td>Partial · Per-unit silos</td>
+                <td>Low · Reconciled late</td>
+              </tr>
+              <tr>
+                <td>Scalability</td>
+                <td class="col-raf">Modular detachment add/drop</td>
+                <td>Fixed wing structure</td>
+                <td>Hard to sustain at scale</td>
+              </tr>
+              <tr>
+                <td>Standards &amp; Assurance</td>
+                <td class="col-raf">Senior sign-off &amp; safety assurance</td>
+                <td>Unit-specific checks</td>
+                <td>Inconsistent documentation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container" style="max-width:860px;">
+        <h2 class="section-heading-lg" style="margin:0 0 8px;text-align:left;">Questions, answered</h2>
+        <p class="section-lead" style="margin:0 0 28px;text-align:left;">Everything you need to know about the operational portal layout and structure.</p>
+
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>What is this Royal Air Force portal layout?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            A clean, editorial multi-section layout inspired by Cluma's warm off-white surface palette, pill buttons, marquee showcase cards, and structured bands—tailored with Royal Air Force branding and roundel motifs.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>How are operational disciplines organized?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Capabilities are grouped into modular command areas—Combat Air, Air Mobility, Intelligence &amp; ISR, Space &amp; Cyber, and Force Protection—so visitors can scan roles, readiness metrics, and workflows quickly.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Can I customize the stations, units, and briefing form?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Yes. Every card, marquee item, station label, and the interactive briefing request modal are self-contained in this single HTML file so you can edit text or data directly.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="stations">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="#top" style="margin-bottom:10px;">
+            <svg class="roundel" width="24" height="24" viewBox="0 0 32 32"><use href="#rafRoundelMark"></use></svg>
+            <span>Royal Air Force</span>
+          </a>
+          <p style="margin:0;color:var(--muted);font-size:13px;max-width:220px;">
+            Per Ardua Ad Astra. Unified air, space, and operational command portal.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commands</h4>
+          <a href="#surfaces">Combat Air</a>
+          <a href="#surfaces">Air Mobility</a>
+          <a href="#surfaces">ISR &amp; Space</a>
+          <a href="#surfaces">Force Protection</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Doctrine</h4>
+          <a href="#readiness">Readiness</a>
+          <a href="#steps">Mission Command</a>
+          <a href="#standards">Airworthiness</a>
+          <a href="#compare">Force Structure</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stations</h4>
+          <a href="#partners">RAF Coningsby</a>
+          <a href="#partners">RAF Lossiemouth</a>
+          <a href="#partners">RAF Brize Norton</a>
+          <a href="#partners">RAF Waddington</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Briefings</h4>
+          <a href="#impact">Readiness Metrics</a>
+          <a href="#testimonials">Unit Dispatches</a>
+          <a href="#faq">FAQ</a>
+          <a href="#midcta" onclick="openBriefingModal();return false;">Request Briefing</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Royal Air Force Portal Template. All rights reserved.</span>
+        <div style="display:flex;gap:18px;">
+          <a href="#top">Governance</a>
+          <a href="#standards">Safety Standards</a>
+          <a href="#faq">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Briefing Modal -->
+  <div class="modal-backdrop" id="briefingModal" onclick="closeBriefingModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <strong style="font-size:17px;">Request Operational Briefing</strong>
+        <button onclick="closeBriefingModal()" style="border:0;background:none;font-size:18px;">✕</button>
+      </div>
+      <form onsubmit="submitBriefing(event)">
+        <label class="field">Name / Rank
+          <input type="text" required placeholder="e.g. Flt Lt A. Clarke" />
+        </label>
+        <label class="field">Command / Wing
+          <select>
+            <option>No. 1 Group (Air Combat)</option>
+            <option>No. 2 Group (Air Operational Support)</option>
+            <option>No. 22 Group (Training)</option>
+            <option>UK Space &amp; Cyber Command</option>
+          </select>
+        </label>
+        <label class="field">Briefing Notes
+          <textarea rows="3" placeholder="Share mission scope, dates, or liaison topic..."></textarea>
+        </label>
+        <button type="submit" class="pill-cta" style="width:100%;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleMega(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      const isOpen = panel.classList.contains("open");
+      document.querySelectorAll(".mega-panel").forEach(p => p.classList.remove("open"));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("open"));
+      if (!isOpen && panel) {
+        panel.classList.add("open");
+        if (btn) btn.classList.add("open");
+      }
+    }
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".site-header")) {
+        document.querySelectorAll(".mega-panel").forEach(p => p.classList.remove("open"));
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("open"));
+      }
+    });
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function openBriefingModal() {
+      document.getElementById("briefingModal").classList.add("open");
+    }
+
+    function closeBriefingModal() {
+      document.getElementById("briefingModal").classList.remove("open");
+    }
+
+    function submitBriefing(e) {
+      e.preventDefault();
+      closeBriefingModal();
+      alert("Briefing request logged.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
